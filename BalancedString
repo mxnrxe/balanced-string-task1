@@ -1,0 +1,24 @@
+public class BalancedString {
+    public boolean isBalanced(String s) {
+        if (s == null) return false;
+        
+        int countA = 0, countB = 0, countC = 0;
+        
+        for (char ch : s.toCharArray()) {
+            switch (ch) {
+                case 'a': countA++; break;
+                case 'b': countB++; break;
+                case 'c': countC++; break;
+            }
+        }
+        
+        return countA == 2 && countB == 2 && countC == 2;
+    }
+
+    // Для тестирования (опционально)
+    public static void main(String[] args) {
+        BalancedString bs = new BalancedString();
+        System.out.println(bs.isBalanced("aabbcc")); // true
+        System.out.println(bs.isBalanced("aabbc"));  // false
+    }
+}
